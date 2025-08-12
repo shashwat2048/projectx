@@ -6,14 +6,11 @@ import { createUser, currentUser, deleteUser, loginUser, updateUserProfile, upda
 
 const typeDefs = gql`
   type Query {
-    loginUser(userCred: String!, password: String!): Boolean,
     currentUser: User,
-    updateUserRole(userId: String!, role: String!): Boolean,
-    updateUserProfile(userId: String, username: String, name: String, email: String, avatar: String): Boolean,
-    deleteUser(userId: String!): Boolean,
   }
   type Mutation {
-    createUser(name: String!, username: String!, email: String!, password: String!): User,
+    loginUser(userCred: String!, password: String!): Boolean,
+    createUser(name: String!, username: String!, email: String!, password: String!, role: String!): User,
     updateUserRole(userId: String!, role: String!): Boolean,
     updateUserProfile(userId: String, username: String, name: String, email: String, avatar: String): Boolean,
     deleteUser(userId: String!): Boolean
@@ -30,10 +27,10 @@ const typeDefs = gql`
 
 const resolvers = {
   Query: {
-    loginUser: loginUser,
     currentUser: currentUser,
   },
   Mutation: {
+    loginUser: loginUser,
     createUser: createUser,
     updateUserRole: updateUserRole,
     updateUserProfile: updateUserProfile,

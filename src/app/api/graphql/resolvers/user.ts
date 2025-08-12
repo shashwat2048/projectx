@@ -43,6 +43,7 @@ export async function createUser(_:any , args:{
     username: string,
     password: string,
     email: string,
+    role: RoleType,
 }){
     try{
         const currentUser = await getUserFromCookies();
@@ -50,7 +51,10 @@ export async function createUser(_:any , args:{
             return null;
         }
         const user = await db.user.create({
-            data:args
+            data: {
+                ...args,
+                role: args.role
+            }
         })
         return user
     }catch(err){

@@ -83,10 +83,10 @@ const DefaultCursorSVG: FC = () => {
 export function SmoothCursor({
   cursor = <DefaultCursorSVG />,
   springConfig = {
-    damping: 45,
-    stiffness: 400,
-    mass: 1,
-    restDelta: 0.001,
+    damping: 60,
+    stiffness: 1000,
+    mass: 0.5,
+    restDelta: 0.000,
   },
 }: SmoothCursorProps) {
   const [isMoving, setIsMoving] = useState(false);

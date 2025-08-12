@@ -20,13 +20,42 @@ model User {
   username  String @unique
   email     String @unique
   password  String
-  role      RoleType @default(user)
+  role      RoleType @default(staff)
   avatar    String? @default("https://cdn.pfps.gg/pfps/2903-default-blue.png")
 }
+model Product {
+  id          String          @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  category    ProductCategory @default(others)
+  price       Float
+  stock       Int
+  imageUrl    String
+  sales       Sale[]
+}
+model Sale {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  productId String   @db.ObjectId
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+  Product   Product  @relation(fields: [productId], references: [id])
+}
 
-enum RoleType{
+
+
+enum RoleType {
   admin
-  user
-  director
   manager
+  staff
+}
+
+enum ProductCategory {
+  electronics
+  beauty
+  food
+  clothing
+  accessories
+  furniture
+  decor
+  others
 }

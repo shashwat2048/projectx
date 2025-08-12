@@ -87,10 +87,15 @@ function StarsBackground({
   pointerEvents = true,
   ...props
 }: StarsBackgroundProps) {
-  const { theme } = useTheme(); // dark / light
+  const { theme, resolvedTheme } = useTheme(); // dark / light
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Dynamically change colors based on theme
-  const isDark = theme === 'dark';
+  const isDark = resolvedTheme === 'dark';
   const starColor = isDark ? '#fff' : '#000';
   const bgGradient = isDark
     ? 'radial-gradient(ellipse_at_bottom, #262626 0%, #000 100%)'
@@ -113,6 +118,23 @@ function StarsBackground({
     },
     [offsetX, offsetY, factor],
   );
+
+  // Don't render until mounted to prevent hydration mismatch
+  if (!mounted) {
+    return (
+      <div
+        data-slot="stars-background"
+        className={cn(
+          'relative size-full overflow-hidden transition-colors duration-700',
+          className,
+        )}
+        style={{ background: 'radial-gradient(ellipse_at_bottom, #262626 0%, #000 100%)' }}
+        {...props}
+      >
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div
