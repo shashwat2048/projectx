@@ -37,10 +37,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </StarsBackground>
               
               {/* Main content */}
-              <main className="relative z-10 min-h-screen">
+              <main className="relative min-h-screen">
                 {children}
-                <SmoothCursor />
               </main>
+              {/* Render cursor outside of <main> to avoid stacking-context clipping */}
+              <SmoothCursor />
               <Toaster/>
             </div>
           </UserProvider>

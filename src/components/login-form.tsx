@@ -15,7 +15,6 @@ export default function LoginForm() {
   const { login } = useUser();
   const signupSuccess = searchParams.get('signup') === 'success';
   
-  // Show success toast if coming from signup
   React.useEffect(() => {
     if (signupSuccess) {
       toast.success('Account created successfully! Please log in with your credentials.');
@@ -52,7 +51,7 @@ export default function LoginForm() {
       
       if (success) {
         toast.success('Login successful!');
-        router.push('/');
+        router.push('/dashboard');
         router.refresh();
       } else {
         toast.error('Invalid email or password');

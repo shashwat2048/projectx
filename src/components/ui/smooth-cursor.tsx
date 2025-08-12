@@ -83,10 +83,11 @@ const DefaultCursorSVG: FC = () => {
 export function SmoothCursor({
   cursor = <DefaultCursorSVG />,
   springConfig = {
-    damping: 60,
-    stiffness: 1000,
-    mass: 0.5,
-    restDelta: 0.000,
+    // Tighter spring config to closely follow the mouse like a normal cursor
+    damping: 200,
+    stiffness: 10000,
+    mass: 0.1,
+    restDelta: 0.000001,
   },
 }: SmoothCursorProps) {
   const [isMoving, setIsMoving] = useState(false);
@@ -100,13 +101,13 @@ export function SmoothCursor({
   const cursorY = useSpring(0, springConfig);
   const rotation = useSpring(0, {
     ...springConfig,
-    damping: 60,
-    stiffness: 300,
+    damping: 200,
+    stiffness: 10000,
   });
   const scale = useSpring(1, {
     ...springConfig,
-    stiffness: 500,
-    damping: 35,
+    stiffness: 10000,
+    damping: 200,
   });
 
   useEffect(() => {
@@ -190,9 +191,11 @@ export function SmoothCursor({
         translateY: "-50%",
         rotate: rotation,
         scale: scale,
-        zIndex: 100,
+        zIndex: 99999,
         pointerEvents: "none",
+        isolation: "isolate",
         willChange: "transform",
+        mixBlendMode: "normal",
       }}
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}

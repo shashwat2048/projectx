@@ -73,6 +73,26 @@ export async function currentUser(_:any , args:{}){
     }
 }
 
+export async function getUser(_:any, args:{
+    id:string
+}){
+    try{
+        const {id} = args;
+        const user = await db.user.findUnique({
+            where:{
+                id
+            }
+        })
+        if(!user){
+            return null;
+        }
+        return user;
+    }catch(err){
+        console.error(err);
+        return null;
+    }
+}
+
 export async function updateUserRole(_:any, args:{
     userId: string,
     role: RoleType,
@@ -150,4 +170,40 @@ export async function deleteUser(_:any, args:{
         console.log("error deleting user", err);
         return false;
    }
+}
+
+export async function getAllUsers(_:any, args:{
+    role: RoleType
+}){
+    try{
+        const currentUser = await getUserFromCookies();
+        if(currentUser?.role !== "admin"){
+            return null;
+        }
+        const {role} = args;
+        let users = null;
+        if(role){
+            users = await db.user.findMany({
+                where:{
+                    AND: [
+                        { role: role },
+                        { role: { not: "admin" } }
+                    ]
+                }
+            })
+        }
+        else{
+            users = await db.user.findMany({
+                where:{
+                    role:{
+                        not: "admin"
+                    }
+                }
+            })
+        }
+        return users;
+    }catch(err){
+        console.log("error getting all users", err);
+        return null;
+    }
 }
